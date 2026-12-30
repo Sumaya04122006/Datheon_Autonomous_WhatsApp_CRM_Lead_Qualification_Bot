@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Datheon CRM</title>
+<style>body{font-family:system-ui;margin:24px;color:#14213d}button{background:#0f766e;color:#fff;border:0;padding:8px 12px;border-radius:6px}input{padding:7px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ddd;padding:6px;text-align:left}div{overflow:auto}</style>
+<h1>Datheon CRM</h1>
+<p><input id="key" type="password" placeholder="Admin key"> <button onclick="load()">Load</button></p>
+<h2>Simulator (not real WhatsApp)</h2>
+<p><input id="phone" value="+971500000001"> <input id="text" placeholder="Message"> <button onclick="send()">Send</button></p><p id="reply"></p>
+<div id="out"></div>
+<script>
+const $=id=>document.getElementById(id);
+async function api(path,method="GET",body){const r=await fetch("/api/v1/"+path,{method,headers:{"X-Admin-Key":$("key").value,"Content-Type":"application/json"},body:body&&JSON.stringify(body)});if(!r.ok){$("reply").textContent="Error "+r.status;throw r.status}return r.json()}
+function el(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e}
+async function load(){$("out").replaceChildren();for(const n of ["leads","conversations","escalations","bookings","audit"]){const rows=await api(n);$("out").append(el("h2",n+" ("+rows.length+")"));if(!rows.length)continue;const t=el("table"),h=el("tr");Object.keys(rows[0]).forEach(k=>h.append(el("th",k)));t.append(h);for(const row of rows){const tr=el("tr");Object.values(row).forEach(v=>tr.append(el("td",typeof v==="object"?JSON.stringify(v):v)));if(n==="escalations"&&!row.resolved){const b=el("button","Assign and resolve");b.onclick=async()=>{const agent=$("key").value&&window.prompt("Agent name");if(agent){await api("escalations/"+row.id,"PATCH",{agent,notes:window.prompt("Notes")||"",resolved:true});load()}};tr.append(b)}t.append(tr)}$("out").append(t)}}
+async function send(){const r=await api("simulator/messages","POST",{phone:$("phone").value,text:$("text").value});$("reply").textContent=r.reply||"(held for human agent)";$("text").value="";load()}
+</script>

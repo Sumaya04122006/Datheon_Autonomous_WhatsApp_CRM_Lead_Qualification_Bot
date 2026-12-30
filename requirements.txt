@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic>=2.12
+sqlalchemy>=2.0.45
+alembic
+psycopg[binary]>=3.3.6
+httpx
+python-dotenv
+pytest
