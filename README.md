@@ -13,10 +13,10 @@ An AI-assisted lead qualification and customer conversation management system de
 
 <br/>
 
-<img src="https://img.shields.io/badge/Internship-Datheon-20C997?style=for-the-badge" alt="Datheon Internship"/>
-<img src="https://img.shields.io/badge/AI-Ollama%20%2B%20Qwen-blue?style=for-the-badge" alt="Ollama and Qwen"/>
-<img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS-orange?style=for-the-badge" alt="HTML and CSS"/>
-<img src="https://img.shields.io/badge/Status-Prototype-orange?style=for-the-badge" alt="Prototype"/>
+<img src="https://img.shields.io/badge/Internship-Datheon-20C997?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/AI-Ollama%20%2B%20Qwen-blue?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS-orange?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Status-Prototype-orange?style=for-the-badge"/>
 
 <br/><br/>
 
@@ -24,8 +24,7 @@ An AI-assisted lead qualification and customer conversation management system de
 <a href="#features">Features</a> •
 <a href="#technology-stack">Tech Stack</a> •
 <a href="#architecture">Architecture</a> •
-<a href="#installation">Installation</a> •
-<a href="#screenshots">Screenshots</a>
+<a href="#installation">Installation</a>
 
 </div>
 
@@ -41,7 +40,6 @@ An AI-assisted lead qualification and customer conversation management system de
 - [Project Structure](#project-structure)
 - [Installation and Setup](#installation)
 - [Usage](#usage)
-- [Screenshots](#screenshots)
 - [Testing](#testing)
 - [Security Considerations](#security)
 - [Limitations and Future Improvements](#future-improvements)
@@ -134,8 +132,6 @@ Provides a browser-based interface built using HTML and CSS for interacting with
 | Database Migrations | Alembic |
 | Testing | pytest |
 
-### Technology Badges
-
 <div align="center">
 
 <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
@@ -154,8 +150,6 @@ Provides a browser-based interface built using HTML and CSS for interacting with
 ---
 
 ## System Architecture
-
-The following diagram illustrates the intended application workflow.
 
 ```mermaid
 flowchart TD
@@ -190,8 +184,6 @@ flowchart TD
 
 ## Project Structure
 
-The application is organised into backend components, frontend resources, tests, and documentation.
-
 ```text
 Datheon_Autonomous_WhatsApp_CRM_Lead_Qualification_Bot/
 │
@@ -206,11 +198,6 @@ Datheon_Autonomous_WhatsApp_CRM_Lead_Qualification_Bot/
 │   ├── tests/
 │   ├── requirements.txt
 │   └── alembic/
-│
-├── screenshots/
-│   ├── chat.png
-│   ├── escalation.png
-│   └── demo.gif
 │
 ├── README.md
 ├── .gitignore
@@ -257,7 +244,7 @@ cd backend
 py -m venv .venv
 ```
 
-Activate it on Windows:
+Activate the environment on Windows:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -289,7 +276,7 @@ python -m alembic upgrade head
 python -m uvicorn app.main:app --reload
 ```
 
-Open the application at:
+Open:
 
 http://127.0.0.1:8000
 
@@ -316,24 +303,6 @@ The following illustrates an example customer interaction.
 The application can use the collected information to support the lead qualification workflow.
 
 Actual responses depend on the implemented conversation logic and model configuration.
-
----
-
-## Screenshots
-
-Screenshots from the running application can be viewed below.
-
-### Conversation Interface
-
-![Conversation Interface](screenshots/chat.png)
-
-### Human Escalation Workflow
-
-![Human Escalation](screenshots/escalation.png)
-
-### Application Demonstration
-
-![Application Demo](screenshots/demo.gif)
 
 ---
 
